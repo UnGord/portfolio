@@ -232,3 +232,247 @@ footer {
   color: var(--text-muted);
   font-size: 0.9rem;
 }
+
+/* =========================================================
+   Week 1, Day 3: Flexbox Layout Upgrades for Portfolio
+   ========================================================= */
+
+/* 1. Header & Navbar Alignment */
+.site-header,
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+header > a {
+  margin-bottom: 0; /* Override Day 2 inline-block spacing */
+  flex: 0 0 auto;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+}
+
+nav li {
+  margin-right: 0; /* Handled by flex gap */
+}
+
+/* 2. Hero Action Row */
+#hero > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0;
+}
+
+.hero-actions,
+#hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 3. Projects Layout (Responsive Flex Cards) */
+#projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: stretch;
+}
+
+#projects > h2,
+#projects > p {
+  flex: 1 1 100%; /* Heading and intro span full width */
+  margin-bottom: 4px;
+}
+
+#projects > article {
+  flex: 1 1 280px; /* Grows evenly, wraps cleanly below ~280px */
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0; /* Handled by parent gap */
+}
+
+#projects article > p {
+  flex: 1 1 auto; /* Absorbs extra height so footers align */
+}
+
+/* Tech Stack Pills Row */
+#projects article ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  list-style: none;
+}
+
+#projects article li {
+  margin: 0; /* Handled by flex gap */
+}
+
+/* Card Links Pinned to Bottom */
+#projects article .card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+#projects article a {
+  margin-right: 0;
+}
+
+/* 4. Skills List Alignment */
+#skills ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+}
+
+#skills li {
+  margin-bottom: 0;
+}
+
+/* 5. Footer Alignment */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+footer p {
+  margin-bottom: 0;
+}
+
+footer nav ul {
+  gap: 16px;
+}
+
+/* 6. Mobile Refinement */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #projects > article {
+    flex: 1 1 100%;
+  }
+}
+
+/* =========================================================
+   Week 1, Day 4: CSS Grid Upgrades for 2D Portfolio Layout
+   ========================================================= */
+
+/* 1. Projects Section: Auto-Responsive 2D Card Grid */
+#projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Heading spans full width across all grid columns */
+#projects > h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 4px;
+}
+
+/* Optional: Make the first featured project span 2 columns on wide screens */
+@media (min-width: 820px) {
+  #projects > article:first-of-type {
+    grid-column: span 2;
+  }
+}
+
+/* Reset Day 3 flex-basis overrides inside the grid */
+#projects > article {
+  margin-bottom: 0;
+}
+
+/* 2. Skills Section: Clean 3-Column Bento Grid */
+#skills ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+#skills li {
+  margin-bottom: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+/* 3. Contact Section: 2-Column Split Layout on Desktop */
+#contact {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  #contact {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 40px;
+  }
+
+  /* Keep heading and intro stacked in the left column */
+  #contact > h2,
+  #contact > p {
+    grid-column: 1;
+    margin-bottom: 0;
+  }
+
+  /* Place the form cleanly in the right column spanning rows */
+  #contact > form {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    max-width: 100%;
+  }
+}
+
+/* Make form fields sit cleanly in a 2-column grid for Name + Email */
+#contact form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  max-width: 100%;
+}
+
+#contact form div {
+  margin-bottom: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 560px) {
+  #contact form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Inquiry Type, Message, and Submit button span both columns */
+  #contact form div:nth-of-type(3),
+  #contact form div:nth-of-type(4),
+  #contact form button[type="submit"] {
+    grid-column: 1 / -1;
+  }
+
+  #contact form button[type="submit"] {
+    justify-self: start;
+  }
+}
