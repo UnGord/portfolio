@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Full-Stack Software Engineer Portfolio specializing in React, Next.js, Node.js, and PostgreSQL." />
+  <title>Favour Odumewu | Full-Stack Software Engineer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation & Branding -->
+  <header>
+    <a href="#" aria-label="Homepage">Favour.dev</a>
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Unique Page Content (Only ONE <main> per page) -->
+  <main>
+
+    <!-- Hero Section -->
+    <section id="hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Building Scalable Full-Stack Web Applications</h1>
+      <p>
+        Hi, I'm Favour—a Software Engineer focused on turning clean UI designs into fast, 
+        accessible interfaces with React, Next.js, Node.js, and PostgreSQL.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects">View My Work</a>
+        <a href="#contact">Hire Me</a>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Featured Projects</h2>
+
+      <article>
+        <h3>Full-Stack E-Commerce Platform</h3>
+        <p>
+          An end-to-end online storefront built with Next.js App Router, Tailwind CSS, 
+          and PostgreSQL featuring cart persistence and webhook order processing.
+        </p>
+        <ul>
+          <li>Next.js</li>
+          <li>TypeScript</li>
+          <li>PostgreSQL</li>
+        </ul>
+        <div class="card-links"><a href="https://github.com" target="_blank" rel="noopener noreferrer">Source Code</a></div>
+        <div class="card-links"><a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+      </article>
+
+      <article>
+        <h3>Secure RESTful Task & RBAC API</h3>
+        <p>
+          A modular Node.js and Express backend implementing JWT authentication, 
+          bcrypt password hashing, and Role-Based Access Control middleware.
+        </p>
+        <ul>
+          <li>Node.js</li>
+          <li>Express.js</li>
+          <li>Prisma ORM</li>
+        </ul>
+        <div class="card-links"><a href="https://github.com" target="_blank" rel="noopener noreferrer">Source Code</a></div>
+        <div class="card-links"><a href="https://railway.app" target="_blank" rel="noopener noreferrer">API Docs</a></div>
+      </article>
+
+      <article>
+        <h3>SaaS Analytics Dashboard</h3>
+        <p>
+          A responsive analytics interface converted from Figma prototypes with 
+          interactive charts, sortable tables, and light/dark mode support.
+        </p>
+        <ul>
+          <li>React.js</li>
+          <li>Tailwind CSS</li>
+          <li>REST API</li>
+        </ul>
+        <div class="card-links"><a href="https://github.com" target="_blank" rel="noopener noreferrer">Source Code</a></div>
+        <div class="card-links"><a href="https://vercel.com" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+      </article>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Technical Stack</h2>
+      <ul>
+        <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript (ES6+), TypeScript, React.js, Next.js, Tailwind CSS</li>
+        <li><strong>Backend:</strong> Node.js, Express.js, REST APIs, JWT Authentication</li>
+        <li><strong>Database & Tools:</strong> PostgreSQL, Prisma ORM, Git, GitHub, Figma</li>
+      </ul>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Get In Touch</h2>
+      <p>Have a role or project in mind? Send a message below.</p>
+
+      <form action="/contact" method="POST">
+        <div>
+          <label for="sender-name">Full Name</label>
+          <input 
+            type="text" 
+            id="sender-name" 
+            name="senderName" 
+            required 
+            minlength="2" 
+            placeholder="e.g., Jane Doe" 
+          />
+        </div>
+
+        <div>
+          <label for="sender-email">Email Address</label>
+          <input 
+            type="email" 
+            id="sender-email" 
+            name="senderEmail" 
+            required 
+            placeholder="e.g., jane@company.com" 
+          />
+        </div>
+
+        <div>
+          <label for="inquiry-type">Inquiry Type</label>
+          <select id="inquiry-type" name="inquiryType">
+            <option value="full-time">Full-Time Role</option>
+            <option value="internship">Internship</option>
+            <option value="freelance">Freelance / Contract</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="message">Message</label>
+          <textarea 
+            id="message" 
+            name="message" 
+            rows="5" 
+            required 
+            minlength="10" 
+            placeholder="Tell me about the role or project..."
+          ></textarea>
+        </div>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Page Footer -->
+  <footer>
+    <p>&copy; 2026 Favour Odumewu. Built with semantic HTML5.</p>
+    <nav aria-label="Social Links">
+      <ul>
+        <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </nav>
+  </footer>
+
+</body>
+</html>
